@@ -1,6 +1,15 @@
-# Personal Assistant Bot
+# Personal Assistant Bot — Calendar & Task Briefings
 
-This project creates a lightweight personal assistant that can generate a morning daily briefing from the same Google Calendar that shows up inside Notion Calendar, then optionally enrich that briefing with tasks from your Notion workspace.
+A Python command-line assistant that turns Google Calendar events and optional Notion tasks into a daily planning brief. The output brings schedule, open work, and a focus-block suggestion into one concise view.
+
+## Implementation highlights
+
+- Google OAuth refresh-token exchange and calendar retrieval.
+- Optional Notion database queries for due or open tasks.
+- Separate configuration, integrations, briefing, and output modules.
+- Explicit date/timezone options and optional Slack webhook delivery.
+
+Start with [the CLI](scripts/daily_brief.py), [briefing logic](assistant_bot/briefing.py), and [tests](tests/test_briefing.py). The briefing is assembled by application logic; the repository does not require an LLM to generate it.
 
 ## What it does
 
@@ -13,9 +22,9 @@ This project creates a lightweight personal assistant that can generate a mornin
   - a few assistant-style notes
 - Can print the briefing locally or post it to Slack with a webhook.
 
-## Important limitation
+## Calendar source
 
-Notion Calendar does not currently expose a general read-your-calendar-events API. The practical way to support your Notion Calendar schedule is to connect this bot to the Google Calendar account that Notion Calendar is already showing.
+This implementation reads Google Calendar directly. To use the same schedule visible in Notion Calendar, configure the underlying Google Calendar account. The bot does not read events from Notion Calendar itself.
 
 ## Project layout
 
